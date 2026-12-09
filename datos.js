@@ -352,5 +352,23 @@ window.TIENDA = {
    "stockAnterior": 1,
    "stockNuevo": 0
   }
+ ],
+ "cupones": [
+  {
+   "hash": "f483ae1fc26d3ff650cdfb22e9a9b778e80364321b11f33aa81755483d9a9913",
+   "nota": "",
+   "desde": "2026-12-09",
+   "hasta": "2026-12-24",
+   "pctSel": 10,
+   "pctResto": 5,
+   "productos": [
+    6,
+    9,
+    5,
+    4,
+    1
+   ],
+   "activo": true
+  }
  ]
 };
