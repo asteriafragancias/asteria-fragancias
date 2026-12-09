@@ -24,6 +24,11 @@ details.box summary{cursor:pointer;font-weight:700}
 details.box summary small{font-weight:400;color:var(--muted);margin-left:6px}
 button{font:inherit;cursor:pointer;border:0;border-radius:3px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:14px;width:100%}
 button.sec{background:transparent;border:1px solid var(--accent);color:#8a6125;margin-bottom:12px}
+.estado{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.estado.ok{background:#dff3e6;color:#1f7a45}.estado.no{background:#f6dede;color:#a33}.estado.pr{background:#f3ead8;color:#8a6125}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:6px}
+.prods label{margin-top:4px;display:flex;gap:6px;align-items:center;color:var(--ink);font-size:.88rem}
+input[type=date]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:9px;margin-top:4px}
 button.del{background:transparent;color:#a33;border:1px solid #d9b0b0;margin-top:14px;padding:10px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .nota{color:var(--muted);font-size:.85rem;margin-top:8px}
@@ -84,6 +89,12 @@ ol{color:var(--muted);font-size:.92rem;padding-left:20px}
     <label for="lg-pol">Política de cambios y devoluciones</label><textarea id="lg-pol" rows="4"></textarea>
     <p class="nota">Estos datos aparecen en la tienda solo si los completás. Consultá con tu contador qué información corresponde mostrar.</p>
   </div>
+
+  <h2>Códigos de descuento</h2>
+  <p class="hint">Cada código descuenta un % sobre el precio de transferencia o efectivo: uno para los productos que marques y otro para el resto. Con tarjeta no se aplica. Vence solo al terminar el día de la fecha límite (hora de Argentina).</p>
+  <div id="cups"></div>
+  <button class="sec" id="nuevo-cup" type="button">+ Agregar código de descuento</button>
+  <p class="nota">El código no queda escrito en la web, solo una huella cifrada, así nadie lo descubre mirando los archivos. Anotalo en algún lado: si lo olvidás, escribí uno nuevo. Link para compartir que aplica el código solo: dirección de la tienda + <b>?codigo=TUCODIGO</b></p>
 
   <h2>Productos</h2>
   <div id="lista"></div>
@@ -250,6 +261,70 @@ $("lista").addEventListener("change",function(e){
   reducir(t.files[0]).then(function(c){return subir("foto-"+p.id+".jpg",c,"Foto de "+p.nombre)}).then(function(){n.textContent="Foto publicada."}).catch(function(er){n.textContent="No se pudo subir: "+er.message});
 });
 lista();
+
+// ===== Códigos de descuento =====
+D.cupones = D.cupones || [];
+function normCod(t){return String(t||"").toUpperCase().replace(/\s+/g,"")}
+function huella(code){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("asteria:"+normCod(code))).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
+function hoyISO(d){d=d||0;var x=new Date(Date.now()+d*864e5);return x.toLocaleDateString("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"})}
+function estadoCup(c){
+  if(!c.hash) return ['no','Falta el código'];
+  if(c.activo===false) return ['no','Pausado'];
+  var h=hoyISO();
+  if(c.desde&&h<c.desde) return ['pr','Empieza el '+c.desde.split("-").reverse().join("/")];
+  if(c.hasta&&h>c.hasta) return ['no','Vencido'];
+  return ['ok', c.hasta?'Vigente hasta el '+c.hasta.split("-").reverse().join("/"):'Vigente, sin fecha límite'];
+}
+function cups(){
+  $("cups").innerHTML = D.cupones.map(function(c,i){
+    var e=estadoCup(c);
+    return '<details class="box"'+(c._abierto?' open':'')+'><summary>'+esc(c.nota||"Código "+(i+1))+'<span class="estado '+e[0]+'" id="ce'+i+'">'+e[1]+'</span></summary>'+
+      '<label for="cc'+i+'">Código'+(c.hash?' (guardado y oculto: escribí uno nuevo solo si lo querés cambiar)':'')+'</label>'+
+      '<input type="text" id="cc'+i+'" data-c="'+i+'" data-k="codigo" autocomplete="off" style="text-transform:uppercase" placeholder="'+(c.hash?'•••••• (sin cambios)':'Ej: NAVIDAD')+'">'+
+      '<label for="cn'+i+'">Nota para vos (ej: Promo Navidad para seguidoras)</label><input type="text" id="cn'+i+'" data-c="'+i+'" data-k="nota" value="'+esc(c.nota||"")+'">'+
+      '<div class="g2"><div><label for="cd'+i+'">Desde</label><input type="date" id="cd'+i+'" data-c="'+i+'" data-k="desde" value="'+esc(c.desde||"")+'"></div>'+
+      '<div><label for="ch'+i+'">Fecha límite (incluida)</label><input type="date" id="ch'+i+'" data-c="'+i+'" data-k="hasta" value="'+esc(c.hasta||"")+'"></div>'+
+      '<div><label for="cs'+i+'">% en productos seleccionados</label><input type="number" min="0" max="90" id="cs'+i+'" data-c="'+i+'" data-k="pctSel" value="'+(c.pctSel==null?"":c.pctSel)+'"></div>'+
+      '<div><label for="cr'+i+'">% en el resto de los productos</label><input type="number" min="0" max="90" id="cr'+i+'" data-c="'+i+'" data-k="pctResto" value="'+(c.pctResto==null?"":c.pctResto)+'"></div></div>'+
+      '<label>Productos seleccionados (llevan el % mayor)</label><div class="prods">'+D.productos.map(function(p){
+        return '<label><input type="checkbox" data-c="'+i+'" data-pid="'+p.id+'"'+((c.productos||[]).indexOf(p.id)>-1?" checked":"")+'> '+esc(p.nombre)+'</label>'}).join("")+'</div>'+
+      '<label class="chk"><input type="checkbox" data-c="'+i+'" data-k="activo"'+(c.activo!==false?" checked":"")+'> Activo (destildalo para pausarlo sin borrarlo)</label>'+
+      '<button class="del" type="button" data-delc="'+i+'">Eliminar código</button></details>';
+  }).join("");
+}
+$("cups").addEventListener("input",function(e){
+  var t=e.target; if(t.dataset.c==null) return;
+  var c=D.cupones[+t.dataset.c], k=t.dataset.k;
+  if(t.dataset.pid){var id=+t.dataset.pid; c.productos=(c.productos||[]).filter(function(x){return x!==id}); if(t.checked) c.productos.push(id);}
+  else if(k==="activo") c.activo=t.checked;
+  else if(k==="pctSel"||k==="pctResto"){var n=parseFloat(t.value); c[k]=isNaN(n)?0:Math.max(0,Math.min(90,n))}
+  else if(k==="codigo"){var v=normCod(t.value); if(v){c._pend=huella(v).then(function(h){c.hash=h;c._pend=null;pintarEstado(+t.dataset.c)})}}
+  else c[k]=t.value.trim();
+  pintarEstado(+t.dataset.c);
+});
+function pintarEstado(i){var e=estadoCup(D.cupones[i]),el=$("ce"+i); if(el){el.className="estado "+e[0];el.textContent=e[1]}}
+$("cups").addEventListener("click",function(e){
+  var b=e.target.closest("[data-delc]"); if(!b) return;
+  var c=D.cupones[+b.dataset.delc];
+  if(confirm("¿Eliminar el código "+(c.nota||"")+"?")){D.cupones.splice(+b.dataset.delc,1); cups()}
+});
+$("nuevo-cup").onclick=function(){
+  if(!window.crypto||!crypto.subtle){alert("Abrí el panel desde la dirección de tu tienda (https) para crear códigos.");return}
+  D.cupones.forEach(function(c){c._abierto=false});
+  D.cupones.push({hash:"",nota:"",desde:hoyISO(),hasta:hoyISO(30),pctSel:10,pctResto:5,productos:D.productos.filter(function(p){return p.destacado}).map(function(p){return p.id}),activo:true,_abierto:true});
+  cups(); $("cups").lastElementChild.scrollIntoView({behavior:"smooth"});
+};
+cups();
+// Antes de publicar o descargar: esperar la huella del código y no guardar campos internos
+var _armar = armar;
+armar = function(){
+  D.cupones = D.cupones.filter(function(c){return c.hash}).map(function(c){
+    return {hash:c.hash,nota:c.nota||"",desde:c.desde||"",hasta:c.hasta||"",pctSel:+c.pctSel||0,pctResto:+c.pctResto||0,productos:(c.productos||[]).slice(),activo:c.activo!==false};
+  });
+  var txt=_armar(); cups(); return txt;
+};
+function esperarCups(){return Promise.all(D.cupones.map(function(c){return c._pend||null}))}
+["pub","bajar"].forEach(function(id){var h=$(id).onclick;$(id).onclick=function(){var self=this;esperarCups().then(function(){h.call(self)})}});
 </script>
 </body>
 </html>

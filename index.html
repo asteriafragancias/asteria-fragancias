@@ -225,6 +225,35 @@ footer .orig{letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;colo
 #total{text-align:right}
 .cu{display:block;font-size:.78rem;font-weight:500;color:var(--muted)}
 [hidden]{display:none!important}
+/* ===== Paleta "Bordó y dorado": cambiá estos valores para probar otra ===== */
+:root{--bg:#fbf4ec;--surface:#fffdf9;--ink:#2a1119;--muted:#6e5a5f;--line:#ecd9cf;--accent:#c9a063;--accent-ink:#2a1119;--bronze:#8a6125;
+--cta:#7b1e3a;--cta-ink:#fff;--promo:#d62839;--dark:#2a1119;--dark2:#5c1630}
+body{background:radial-gradient(900px 420px at 50% 0,#fff,transparent 70%),var(--bg)}
+.anuncio{background:var(--cta);color:#f7e3b4;font-weight:600}
+.cta{background:var(--cta);color:var(--cta-ink);font-weight:600}
+.cta.alt{background:transparent;color:var(--cta);border:1px solid var(--cta)}
+.add{background:var(--cta);color:var(--cta-ink);font-weight:700;transition:filter .2s,transform .1s}
+.add:hover{filter:brightness(1.15)}
+.add[data-avisar]{background:transparent;border:1px solid var(--cta);color:var(--cta)}
+.off{background:var(--promo);color:#fff}
+.etq{background:var(--promo);color:#fff;font-weight:700}
+.chip.on{background:var(--cta);color:#fff;border-color:var(--cta)}
+.bar button{background:var(--cta);color:#fff;font-weight:700}
+.dprecio{border-color:var(--cta)}
+.banda{background:linear-gradient(135deg,var(--dark),var(--dark2));border-color:var(--accent)}
+.banda .cta{background:var(--accent);color:var(--accent-ink)}
+footer{background:var(--dark)}
+.sheet{background:rgba(42,17,25,.6)}
+/* Código de descuento */
+.cup{display:flex;gap:8px;margin-top:4px}
+.cup input{margin:0;text-transform:uppercase;letter-spacing:.08em}
+.cup button{background:var(--cta);color:#fff;font-weight:700;padding:0 18px;border-radius:10px}
+.cup-ok{color:#1f7a45!important;font-weight:600}
+.cup-no{color:var(--promo)!important;font-weight:600}
+.tach{color:var(--muted);font-weight:400;font-size:.9rem;margin-right:6px}
+.cu.dto{color:var(--promo);font-weight:700}
+.cupb{display:inline-block;margin-top:5px;background:color-mix(in srgb,var(--promo) 12%,#fff);color:var(--promo);border:1px dashed var(--promo);font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:3px}
+.row .cupr{color:var(--promo);font-weight:600}
 </style>
 </head>
 <body>
@@ -291,6 +320,7 @@ footer .orig{letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;colo
     <input id="nota" placeholder="Ej: horario que te viene mejor">
     <div id="ent-wrap" hidden><label for="entrega">Entrega</label><select id="entrega"></select><div id="dom-wrap" hidden><label for="dir">Dirección y barrio</label><input id="dir" autocomplete="street-address"></div><p class="pago-info" id="ent-info" role="status"></p></div>
     <div id="pago-wrap" hidden><label for="pago">Medio de pago</label><select id="pago"></select><p class="pago-info" id="pago-info"></p></div>
+    <div id="cup-wrap" hidden><label for="cupon">Código de descuento</label><div class="cup"><input id="cupon" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej: ASTERIA"><button type="button" id="cup-btn">Aplicar</button></div><p class="pago-info" id="cup-msg" role="status"></p></div>
     <button class="send" id="send" type="button">Enviar pedido por WhatsApp</button>
     <button class="close" id="close" type="button">Seguir mirando</button>
   </div>
@@ -316,6 +346,7 @@ function precioHTML(p){
   if(!E||E>=L)return '<span class="pe">'+money(L)+'</span><small class="pl">3 cuotas sin interés de '+money(Math.round(L/3))+'</small>';
   return '<span class="pe">'+money(E)+'<span class="off">'+Math.round((1-E/L)*100)+'% OFF</span></span><small class="pl">por transferencia o efectivo</small><small class="p2">Precio de lista '+money(L)+' · 3 cuotas sin interés de '+money(Math.round(L/3))+'</small>';
 }
+function cupBadge(p){if(!cupActivo()||agot(p))return "";var pc=pctDe(p);return pc?'<span class="cupb">−'+pc+'% extra con '+esc(CUP.code)+'</span>':""}
 function agot(p){return p.agotado||p.stock===0}
 function etqDe(p){return p.etiqueta||((p.stock>0&&p.stock<=3)?"ultimas":"")}
 function agregar(id){var p=find(+id);if(!p||agot(p))return;var q=(cart[id]||0)+1;if(p.stock>0&&q>p.stock){alert("Solo quedan "+p.stock+" unidades de "+p.nombre+".");return}cart[id]=q;update()}
@@ -340,7 +371,7 @@ function render(){
     var etq = ETQ[etqDe(p)] ? '<span class="etq">'+ETQ[etqDe(p)]+'</span>' : "";
     return '<article class="card rv" id="p'+p.id+'"><div class="stage" style="--c:'+p.color+'">'+etq+'<span class="gen">'+(GEN[p.genero]||"")+'</span>'+'<div class="bottle" style="--c:'+p.color+'"></div><img src="'+foto+'" alt="'+esc(p.nombre)+'" loading="lazy" onerror="this.remove()"></div>'+
     '<div class="info"><h3>'+esc(p.nombre)+'</h3><p class="notes">'+esc(p.marca)+' · '+esc(p.tipo)+' · '+p.ml+' ml</p>'+det+
-    '<div class="meta"><span class="price">'+precioHTML(p)+'</span>'+btn+'</div></div></article>';
+    '<div class="meta"><span class="price">'+precioHTML(p)+cupBadge(p)+'</span>'+btn+'</div></div></article>';
   }).join("");
 }
 function renderFiltros(){
@@ -370,25 +401,72 @@ $("quiz").addEventListener("click",function(e){
   var g=e.target.closest("[data-go]");if(g){e.preventDefault();$("quiz").classList.remove("on");abrir(+g.dataset.id);return}
   if(e.target.id==="quiz-again"){qs=0;qa={};quiz()}
 });
+// ===== Códigos de descuento =====
+// En datos.js no se guarda el código, solo su huella (hash). Así nadie lo lee mirando el archivo.
+var CUP=null; // {c: cupón, code: "TEXTO"}
+function normCod(t){return String(t||"").toUpperCase().replace(/\s+/g,"")}
+function huella(code){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("asteria:"+normCod(code))).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")})}
+function iniCup(c){return c.desde?new Date(c.desde+"T00:00:00-03:00"):null}
+function finCup(c){return c.hasta?new Date(c.hasta+"T23:59:59-03:00"):null}
+function fechaCorta(d){return d.toLocaleDateString("es-AR",{day:"numeric",month:"numeric",timeZone:"America/Argentina/Buenos_Aires"})}
+function estadoCup(c){var n=new Date(),i=iniCup(c),f=finCup(c);if(c.activo===false)return "off";if(i&&n<i)return "antes";if(f&&n>f)return "vencido";return "ok"}
+function pagoConDto(){return $("pago-wrap").hidden||/transfer|efectivo/i.test($("pago").value)}
+function pctDe(p){if(!CUP)return 0;var c=CUP.c;return (c.productos||[]).indexOf(p.id)>-1?(+c.pctSel||0):(+c.pctResto||0)}
+function cupActivo(){return !!CUP&&estadoCup(CUP.c)==="ok"}
+function descuento(){
+  if(!cupActivo()||!pagoConDto())return 0;
+  var d=0;for(var id in cart){var p=find(+id);if(pr(p))d+=Math.round(cart[id]*pr(p)*pctDe(p)/100)}
+  return d;
+}
+function cupMsg(t,cls){var m=$("cup-msg");m.textContent=t;m.className="pago-info"+(cls?" "+cls:"")}
+function resumenCup(){var c=CUP.c,a=+c.pctSel||0,b=+c.pctResto||0,f=finCup(c);
+  var t=(c.productos||[]).length&&a!==b?a+"% en productos seleccionados y "+b+"% en el resto":(b||a)+"% en todos los productos";
+  return t+" sobre el precio de transferencia o efectivo"+(f?" · válido hasta el "+fechaCorta(f):"")}
+function aplicarCupon(code,silencioso){
+  code=normCod(code);
+  if(!code){CUP=null;try{localStorage.removeItem("asteria_cupon")}catch(e){};cupMsg("");update();render();return Promise.resolve()}
+  if(!window.crypto||!crypto.subtle){cupMsg("Tu navegador no permite validar el código. Escribilo en Comentarios y lo aplicamos al confirmar.","cup-no");return Promise.resolve()}
+  return huella(code).then(function(h){
+    var c=(D.cupones||[]).filter(function(x){return x.hash===h})[0], e=c?estadoCup(c):"";
+    if(!c||e==="off"){CUP=null;if(!silencioso)cupMsg("Ese código no existe. Revisá que esté bien escrito.","cup-no")}
+    else if(e==="antes"){CUP=null;cupMsg("Este código empieza a valer el "+fechaCorta(iniCup(c))+".","cup-no")}
+    else if(e==="vencido"){CUP=null;cupMsg("Este código venció el "+fechaCorta(finCup(c))+".","cup-no")}
+    else{CUP={c:c,code:code};try{localStorage.setItem("asteria_cupon",code)}catch(er){}}
+    if(!CUP){try{localStorage.removeItem("asteria_cupon")}catch(er){}}
+    update();render();
+  });
+}
+function refrescarCup(){
+  $("cup-wrap").hidden=!(D.cupones||[]).length;
+  if(!CUP)return;
+  if(!cupActivo()){var f=finCup(CUP.c);CUP=null;cupMsg("Este código venció"+(f?" el "+fechaCorta(f):"")+".","cup-no");return}
+  if(!pagoConDto())cupMsg("Tu código "+CUP.code+" vale pagando por transferencia o efectivo. Cambiá el medio de pago para usarlo.","cup-no");
+  else cupMsg("✓ Código "+CUP.code+" aplicado: "+resumenCup()+".","cup-ok");
+}
+$("cup-btn").onclick=function(){aplicarCupon($("cupon").value)};
+$("cupon").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();aplicarCupon(this.value)}});
 function totals(){
   var n=0,t=0,sp=false;
   for(var id in cart){var p=find(+id);n+=cart[id];if(pr(p))t+=cart[id]*pr(p);else sp=true}
-  return {n:n,t:t,sp:sp};
+  var d=descuento();
+  return {n:n,t:t,sp:sp,d:d,f:t-d};
 }
 function update(){
   var s=totals();
   $("bar").classList.toggle("on", s.n>0);
   document.body.classList.toggle("con-bar", s.n>0);
   $("count").textContent = "Ver pedido (" + s.n + ")";
-  $("sub").textContent = s.t ? money(s.t) + (s.sp ? " + a confirmar" : "") : "";
+  refrescarCup();
+  $("sub").textContent = s.t ? money(s.f) + (s.sp ? " + a confirmar" : "") : "";
   var ids = Object.keys(cart);
   $("items").innerHTML = ids.length ? ids.map(function(id){
     var p=find(+id);
-    return '<div class="row"><div class="n">'+p.nombre+'<small>'+p.ml+' ml · '+(pr(p)?money(pr(p)):'precio a confirmar')+'</small></div>'+
+    var pc=(s.d&&pr(p))?pctDe(p):0;
+    return '<div class="row"><div class="n">'+p.nombre+'<small>'+p.ml+' ml · '+(pr(p)?money(pr(p)):'precio a confirmar')+(pc?' <span class="cupr">−'+pc+'% con código</span>':'')+'</small></div>'+
     '<div class="qty"><button type="button" data-d="-1" data-id="'+id+'" aria-label="Quitar uno">−</button><span>'+cart[id]+'</span>'+
     '<button type="button" data-d="1" data-id="'+id+'" aria-label="Agregar uno">+</button></div></div>';
   }).join("") : '<p class="empty">Todavía no agregaste perfumes.</p>';
-  $("total").innerHTML = s.t ? money(s.t) + (s.sp ? " + a confirmar" : "") + (usaTarjeta() && !s.sp ? '<small class="cu">3 cuotas sin interés de ' + money(Math.round(s.t/3)) + '</small>' : "") : "A confirmar";
+  $("total").innerHTML = s.t ? (s.d ? '<span class="tach"><s>'+money(s.t)+'</s></span>' : "") + money(s.f) + (s.sp ? " + a confirmar" : "") + (s.d ? '<small class="cu dto">Ahorrás '+money(s.d)+' con '+esc(CUP.code)+'</small>' : "") + (usaTarjeta() && !s.sp ? '<small class="cu">3 cuotas sin interés de ' + money(Math.round(s.t/3)) + '</small>' : "") : "A confirmar";
   $("send").textContent = WA ? "Enviar pedido por WhatsApp" : "Pedidos disponibles muy pronto";
   $("send").disabled = !s.n || !WA;
   if(!s.n) $("sheet").classList.remove("on");
@@ -414,8 +492,10 @@ $("send").onclick=function(){
   var lines=Object.keys(cart).map(function(id){var p=find(+id);return "• "+cart[id]+" x "+p.nombre+" ("+p.ml+" ml)"+(pr(p)?" - "+money(cart[id]*pr(p)):"")});
   var nombre=$("nombre").value.trim(), nota=$("nota").value.trim(), pago=$("pago").value;
   var nro="A"+Date.now().toString(36).toUpperCase().slice(-6);
-  var tot=s.t?money(s.t)+(s.sp?" + a confirmar":""):"A confirmar";
-  var msg="Hola! Quiero hacer un pedido en "+TIENDA+" (N° "+nro+"):\n\n"+lines.join("\n")+(s.t?"\n\nTotal: "+tot:"")+(pago?"\nMedio de pago: "+pago:"")+(hayEnt?"\nEntrega: "+ent+(dom?"\nDirección: "+dir:""):"")+(nombre?"\nNombre: "+nombre:"")+(nota?"\nComentarios: "+nota:"");
+  var tot=s.t?money(s.f)+(s.sp?" + a confirmar":""):"A confirmar";
+  var cupTxt=s.d?"Subtotal: "+money(s.t)+"\nCódigo de descuento "+CUP.code+": −"+money(s.d)+"\n":"";
+  if(s.d) tot+=" (código "+CUP.code+" −"+money(s.d)+")";
+  var msg="Hola! Quiero hacer un pedido en "+TIENDA+" (N° "+nro+"):\n\n"+lines.join("\n")+(s.t?"\n\n"+cupTxt+"Total: "+money(s.f)+(s.sp?" + a confirmar":""):"")+(pago?"\nMedio de pago: "+pago:"")+(hayEnt?"\nEntrega: "+ent+(dom?"\nDirección: "+dir:""):"")+(nombre?"\nNombre: "+nombre:"")+(nota?"\nComentarios: "+nota:"");
   
 if(D.pedidosUrl){
   try {
@@ -436,6 +516,8 @@ if(D.pedidosUrl){
           };
         }),
         total:tot,
+        cupon:s.d?CUP.code:"",
+        descuento:s.d||0,
         pago:pago,
         entrega:hayEnt?ent:"",
         direccion:dir,
@@ -511,7 +593,7 @@ function detalle(p){
   var niv=[["Notas de salida",p.salida,"Lo primero que sentís al rociarlo, en los primeros minutos."],["Notas de corazón",p.corazon,"El carácter del perfume: aparece después y dura varias horas."],["Notas de fondo",p.fondo,"La huella final que queda en la piel."]].filter(function(n){return n[1]});
   return '<div class="dgrid"><div class="dfoto"><button class="dx" id="det-x" type="button" aria-label="Cerrar">×</button>'+etq+'<img src="'+foto+'" alt="'+esc(p.nombre)+'" onerror="this.remove()"><span class="sello">100%<br>ORIGINAL</span></div><div class="dinfo">'+
   '<div class="dmarca">'+esc(p.marca)+'</div><h2>'+esc(p.nombre)+'</h2><p class="dmeta">'+esc(p.tipo)+' · '+p.ml+' ml · '+(GEN[p.genero]||"")+(p.familia?' · '+esc(p.familia):"")+'</p>'+
-  '<div class="dprecio">'+precioHTML(p)+'</div>'+
+  '<div class="dprecio">'+precioHTML(p)+cupBadge(p)+'</div>'+
   (p.perfil?'<div class="dh">Cómo es</div><p style="margin:0">'+esc(p.perfil)+'</p>':"")+
   (niv.length?'<div class="dh">Pirámide olfativa</div><div class="piramide">'+niv.map(function(n,i){return '<div class="nivel"><i>'+(i+1)+'</i><div><b>'+n[0]+'</b>'+esc(n[1])+'<small>'+n[2]+'</small></div></div>'}).join("")+'</div>':"")+
   (p.usos&&p.usos.length?'<div class="dh">Ideal para</div><div class="chips2">'+p.usos.map(function(u){return '<span>'+esc(u)+'</span>'}).join("")+'</div>':"")+
@@ -544,6 +626,8 @@ var IO="IntersectionObserver" in window?new IntersectionObserver(function(es){es
 function reveal(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){IO?IO.observe(el):el.classList.add("in")})}
 var _r=render;render=function(){_r();reveal()};
 renderFiltros(); render(); renderDest(); renderInfo(); renderEntrega(); update(); reveal();
+(function(){var u="";try{u=new URLSearchParams(location.search).get("codigo")||localStorage.getItem("asteria_cupon")||""}catch(e){}
+  if(u&&(D.cupones||[]).length){$("cupon").value=normCod(u);aplicarCupon(u,true)}})();
 var ly=0;
 window.addEventListener("scroll",function(){var y=window.scrollY,f=$("fab");f.classList.toggle("show",(y>400&&y<ly)||y+window.innerHeight>document.body.scrollHeight-250);ly=y},{passive:true});
 $("arrep").onclick=function(){$("arr").classList.add("on")};
