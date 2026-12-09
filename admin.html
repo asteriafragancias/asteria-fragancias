@@ -62,8 +62,8 @@ ol{color:var(--muted);font-size:.92rem;padding-left:20px}
     <textarea id="nos" rows="4"></textarea>
     <label for="env">Envíos (una línea por opción)</label>
     <textarea id="env" rows="3"></textarea>
-    <label for="res">Opiniones de clientes (una por línea, con el formato: Nombre | Texto)</label>
-    <textarea id="res" rows="4" placeholder="María | Me encantó, llegó rapidísimo."></textarea>
+    <label for="res">Opiniones de clientes (una por línea: Nombre | Texto | Estrellas del 1 al 5, opcional)</label>
+    <textarea id="res" rows="4" placeholder="María | Me encantó, llegó rapidísimo. | 5"></textarea>
   </div>
 
   <h2>Entrega</h2>
@@ -99,6 +99,8 @@ ol{color:var(--muted);font-size:.92rem;padding-left:20px}
   <h2>Productos</h2>
   <div id="lista"></div>
   <button class="sec" id="nuevo" type="button">+ Agregar producto</button>
+  <button class="sec" id="nuevo-pack" type="button">+ Agregar set de regalo</button>
+  <p class="nota">Un set de regalo junta varios perfumes con un precio propio. Su stock sale del stock de cada perfume que incluye, y al venderlo se descuenta de cada uno. Si no subís foto del set, la tienda arma un collage con las fotos de los perfumes.</p>
   <p class="nota">La foto de cada producto se sube junto a los demás archivos, con el nombre foto-NÚMERO.jpg. Por ejemplo, foto-10.jpg.</p>
 
   <div class="box" style="margin-top:16px">
@@ -148,7 +150,7 @@ var DM = D.domicilio || {}; $("domA").checked = !!DM.activo; $("domT").value = D
 $("faq").value = (D.faq || []).map(function(x){return x.p + " | " + x.r}).join("\n"); $("gal").value = (D.galeria || []).join("\n"); $("ped").value = D.pedidosUrl || "";
 var LG = D.legal || {};
 $("lg-razon").value = LG.razon || ""; $("lg-cuit").value = LG.cuit || ""; $("lg-email").value = LG.email || ""; $("lg-dom").value = LG.domicilio || ""; $("lg-pol").value = LG.politica || "";
-$("res").value = (D.resenas || []).map(function(r){return r.nombre + " | " + r.texto}).join("\n");
+$("res").value = (D.resenas || []).map(function(r){return r.nombre + " | " + r.texto + (r.estrellas ? " | " + r.estrellas : "")}).join("\n");
 
 function campo(p,i,c){
   var k=c[0], v=p[k]==null?"":(Array.isArray(p[k])?p[k].join(", "):p[k]), id="c"+i+"_"+k, h='<label for="'+id+'">'+c[1]+'</label>';
@@ -158,7 +160,8 @@ function campo(p,i,c){
 }
 function lista(){
   $("lista").innerHTML = D.productos.map(function(p,i){
-    return '<details class="box"><summary>'+esc(p.nombre)+'<small>foto: foto-'+p.id+'.jpg</small></summary>'+
+    var inc=p.incluye?'<label>Perfumes que incluye el set</label><div class="prods">'+D.productos.filter(function(q){return !q.incluye}).map(function(q){return '<label><input type="checkbox" data-inc="'+i+'" data-pid="'+q.id+'"'+(p.incluye.indexOf(q.id)>-1?" checked":"")+'> '+esc(q.nombre)+'</label>'}).join("")+'</div><p class="nota" id="pk'+i+'">'+packNota(p)+'</p>':"";
+    return '<details class="box"'+(p._abierto?' open':'')+'><summary>'+(p.incluye?'🎁 ':'')+esc(p.nombre)+'<small>foto: foto-'+p.id+'.jpg</small></summary>'+inc+
       '<div class="g2">'+CAMPOS.filter(function(c){return c[2]!=="ta"}).map(function(c){return '<div>'+campo(p,i,c)+'</div>'}).join("")+'</div>'+
       CAMPOS.filter(function(c){return c[2]==="ta"}).map(function(c){return campo(p,i,c)}).join("")+
       '<label class="chk"><input type="checkbox" data-i="'+i+'" data-k="agotado"'+(p.agotado?" checked":"")+'> Agotado</label>'+
@@ -173,7 +176,24 @@ $("lista").addEventListener("input", function(e){
   if(t.type==="checkbox") p[k]=t.checked;
   else if(t.type==="number"){var n=parseInt(t.value,10); if(k==="stock") p[k]=(isNaN(n)||n<0)?null:n; else p[k]=n>0?n:(k==="precio"||k==="precioTarjeta"?null:p[k])}
   else p[k]=(k==="usos"?t.value.split(",").map(function(x){return x.trim()}).filter(Boolean):t.value);
+  if(p.incluye&&$("pk"+t.dataset.i)) $("pk"+t.dataset.i).textContent=packNota(p);
 });
+function packNota(p){var s=0;(p.incluye||[]).forEach(function(id){var q=D.productos.filter(function(x){return x.id===id})[0];if(q)s+=q.precio||q.precioTarjeta||0});
+  if(!(p.incluye||[]).length)return "Marcá los perfumes del set.";
+  var a=s-(p.precio||0);return "Comprados por separado (precio transferencia): $"+s.toLocaleString("es-AR")+(p.precio?(a>0?" · la clienta ahorra $"+a.toLocaleString("es-AR"):" · ojo: el set no es más barato que comprarlos por separado"):"")}
+$("lista").addEventListener("change", function(e){
+  var t=e.target; if(t.dataset.inc==null) return;
+  var p=D.productos[+t.dataset.inc], id=+t.dataset.pid;
+  p.incluye=p.incluye.filter(function(x){return x!==id}); if(t.checked) p.incluye.push(id);
+  $("pk"+t.dataset.inc).textContent=packNota(p);
+});
+$("nuevo-pack").onclick=function(){
+  var id=D.productos.reduce(function(m,p){return Math.max(m,p.id)},0)+1;
+  D.productos.forEach(function(p){p._abierto=false});
+  nuevos.push(id);D.productos.push({id:id,nombre:"Set de regalo",marca:"Asteria",tipo:"Set de regalo",ml:null,incluye:[],genero:"unisex",estilo:"dulce",momento:"ambos",etiqueta:"",precio:null,precioTarjeta:null,stock:null,agotado:false,destacado:false,familia:"",salida:"",corazon:"",fondo:"",perfil:"",usos:["Regalo"],color:"#c9a063",_abierto:true});
+  lista();
+  var d=$("lista").lastElementChild; d.scrollIntoView({behavior:"smooth"});
+};
 $("lista").addEventListener("click", function(e){
   var b=e.target.closest("[data-del]"); if(!b) return;
   var p=D.productos[+b.dataset.del];
@@ -192,7 +212,7 @@ function armar(){
   D.analytics=$("ga").value.trim();
   D.pagos=lineas("pagos"); D.pagoInfo=$("pinfo").value.trim();
   D.nosotros=$("nos").value.trim(); D.envios=lineas("env");
-  D.resenas=lineas("res").map(function(l){var i=l.indexOf("|");return i<0?{nombre:"Cliente",texto:l}:{nombre:l.slice(0,i).trim()||"Cliente",texto:l.slice(i+1).trim()}}).filter(function(r){return r.texto});
+  D.resenas=lineas("res").map(function(l){var x=l.split("|").map(function(t){return t.trim()}),e=null;if(x.length>2&&/^[1-5]$/.test(x[x.length-1]))e=+x.pop();var r=x.length<2?{nombre:"Cliente",texto:x[0]}:{nombre:x[0]||"Cliente",texto:x.slice(1).join(" | ")};if(e)r.estrellas=e;return r}).filter(function(r){return r.texto});
   D.url=$("surl").value.trim(); if(D.url&&D.url.slice(-1)!=="/") D.url+="/";
   D.puntos=lineas("pts"); D.puntosInfo=$("ptinfo").value.trim(); D.domicilio={activo:$("domA").checked,texto:$("domT").value.trim()};
   D.faq=lineas("faq").map(function(l){var i=l.indexOf("|");return i<0?null:{p:l.slice(0,i).trim(),r:l.slice(i+1).trim()}}).filter(function(x){return x&&x.p&&x.r});
@@ -230,7 +250,7 @@ try{var g=JSON.parse(localStorage.getItem("asteria_gh")||"null"); if(g){$("repo"
 function h(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pagina(p,U){
   var desc=h(p.nombre+" de "+p.marca+": "+(p.familia||p.tipo)+". Perfume 100% original. Pedilo por WhatsApp."), notas=[p.salida,p.corazon,p.fondo].filter(Boolean).join("; ");
-  return '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+h(p.nombre)+' · '+h(p.marca)+' · Asteria Fragancias</title>\n<meta name="description" content="'+desc+'">\n<meta property="og:type" content="product"><meta property="og:title" content="'+h(p.nombre)+' · '+h(p.marca)+'"><meta property="og:description" content="'+desc+'">\n<meta property="og:image" content="'+U+'foto-'+p.id+'.jpg"><meta property="og:url" content="'+U+'perfume-'+p.id+'.html"><meta name="twitter:card" content="summary_large_image">\n<meta http-equiv="refresh" content="0;url=index.html#perfume-'+p.id+'"><link rel="icon" href="favicon.png"></head>\n<body style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#3b2f26;background:#f5ece2">\n<h1>'+h(p.nombre)+'</h1><p>'+h(p.marca)+' · '+h(p.tipo)+' · '+p.ml+' ml</p><p>'+h(p.perfil)+'</p><p>'+h(notas)+'</p>\n<p><a href="index.html#perfume-'+p.id+'">Ver en la tienda</a></p>\n<script>location.replace("index.html#perfume-'+p.id+'")<\/script></body></html>\n';
+  return '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+h(p.nombre)+' · '+h(p.marca)+' · Asteria Fragancias</title>\n<meta name="description" content="'+desc+'">\n<meta property="og:type" content="product"><meta property="og:title" content="'+h(p.nombre)+' · '+h(p.marca)+'"><meta property="og:description" content="'+desc+'">\n<meta property="og:image" content="'+U+'foto-'+p.id+'.jpg"><meta property="og:url" content="'+U+'perfume-'+p.id+'.html"><meta name="twitter:card" content="summary_large_image">\n<meta http-equiv="refresh" content="0;url=index.html#perfume-'+p.id+'"><link rel="icon" href="favicon.png"></head>\n<body style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#3b2f26;background:#f5ece2">\n<h1>'+h(p.nombre)+'</h1><p>'+h(p.marca)+' · '+h(p.tipo)+(p.incluye?' · '+p.incluye.length+' perfumes':' · '+p.ml+' ml')+'</p><p>'+h(p.perfil)+'</p><p>'+h(notas)+'</p>\n<p><a href="index.html#perfume-'+p.id+'">Ver en la tienda</a></p>\n<script>location.replace("index.html#perfume-'+p.id+'")<\/script></body></html>\n';
 }
 function subirPaginas(ids){
   var U=D.url||"";
@@ -288,6 +308,8 @@ function cups(){
       '<div><label for="cr'+i+'">% en el resto de los productos</label><input type="number" min="0" max="90" id="cr'+i+'" data-c="'+i+'" data-k="pctResto" value="'+(c.pctResto==null?"":c.pctResto)+'"></div></div>'+
       '<label>Productos seleccionados (llevan el % mayor)</label><div class="prods">'+D.productos.map(function(p){
         return '<label><input type="checkbox" data-c="'+i+'" data-pid="'+p.id+'"'+((c.productos||[]).indexOf(p.id)>-1?" checked":"")+'> '+esc(p.nombre)+'</label>'}).join("")+'</div>'+
+      '<label class="chk"><input type="checkbox" data-c="'+i+'" data-k="anuncio"'+(c.anuncio?" checked":"")+'> Anunciarlo arriba de la tienda con cuenta regresiva</label>'+
+      '<label for="ca'+i+'">Texto del anuncio (si querés que lo usen todas, poné el código acá)</label><input type="text" id="ca'+i+'" data-c="'+i+'" data-k="anuncioTxt" maxlength="90" placeholder="Ej: Usá NAVIDAD y llevate 10% extra en seleccionados" value="'+esc(c.anuncioTxt||"")+'">'+
       '<label class="chk"><input type="checkbox" data-c="'+i+'" data-k="activo"'+(c.activo!==false?" checked":"")+'> Activo (destildalo para pausarlo sin borrarlo)</label>'+
       '<button class="del" type="button" data-delc="'+i+'">Eliminar código</button></details>';
   }).join("");
@@ -297,6 +319,7 @@ $("cups").addEventListener("input",function(e){
   var c=D.cupones[+t.dataset.c], k=t.dataset.k;
   if(t.dataset.pid){var id=+t.dataset.pid; c.productos=(c.productos||[]).filter(function(x){return x!==id}); if(t.checked) c.productos.push(id);}
   else if(k==="activo") c.activo=t.checked;
+  else if(k==="anuncio") c.anuncio=t.checked;
   else if(k==="pctSel"||k==="pctResto"){var n=parseFloat(t.value); c[k]=isNaN(n)?0:Math.max(0,Math.min(90,n))}
   else if(k==="codigo"){var v=normCod(t.value); if(v){c._pend=huella(v).then(function(h){c.hash=h;c._pend=null;pintarEstado(+t.dataset.c)})}}
   else c[k]=t.value.trim();
@@ -319,8 +342,9 @@ cups();
 var _armar = armar;
 armar = function(){
   D.cupones = D.cupones.filter(function(c){return c.hash}).map(function(c){
-    return {hash:c.hash,nota:c.nota||"",desde:c.desde||"",hasta:c.hasta||"",pctSel:+c.pctSel||0,pctResto:+c.pctResto||0,productos:(c.productos||[]).slice(),activo:c.activo!==false};
+    return {hash:c.hash,nota:c.nota||"",desde:c.desde||"",hasta:c.hasta||"",pctSel:+c.pctSel||0,pctResto:+c.pctResto||0,productos:(c.productos||[]).slice(),activo:c.activo!==false,anuncio:!!c.anuncio,anuncioTxt:c.anuncioTxt||""};
   });
+  D.productos.forEach(function(p){delete p._abierto});
   var txt=_armar(); cups(); return txt;
 };
 function esperarCups(){return Promise.all(D.cupones.map(function(c){return c._pend||null}))}

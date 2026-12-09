@@ -190,6 +190,7 @@ footer .orig{letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;colo
 .cta{margin-left:6px;margin-right:6px}
 .fab{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
 .fab.show{opacity:1;pointer-events:auto;transform:none}
+.fab:not([hidden]){opacity:1;pointer-events:auto;transform:none}
 .arrep{background:none;border:1px solid #e3be83;color:#e3be83;padding:9px 16px;font-size:.78rem;letter-spacing:.08em;margin:6px 0;width:auto}
 @media (max-width:640px){
 .grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -254,29 +255,108 @@ footer{background:var(--dark)}
 .cu.dto{color:var(--promo);font-weight:700}
 .cupb{display:inline-block;margin-top:5px;background:color-mix(in srgb,var(--promo) 12%,#fff);color:var(--promo);border:1px dashed var(--promo);font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:3px}
 .row .cupr{color:var(--promo);font-weight:600}
+/* Cuenta regresiva de promos */
+.promo{background:linear-gradient(90deg,var(--dark),var(--cta));color:#fff;text-align:center;padding:10px 14px;font-size:.86rem;line-height:1.35}
+.promo b{color:#f7e3b4}
+.reloj{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.reloj span{background:rgba(255,255,255,.16);border:1px solid rgba(247,227,180,.5);border-radius:3px;padding:1px 6px;font:700 .8rem Montserrat,sans-serif;font-variant-numeric:tabular-nums;min-width:30px}
+.reloj small{display:block;font-size:.5rem;font-weight:500;opacity:.8;letter-spacing:.06em}
+.cup-fin{display:block;color:var(--promo);font-weight:700;margin-top:3px}
+/* Poco stock */
+.quedan{display:block;color:var(--promo);font-weight:700;font-size:.78rem;margin-top:4px}
+/* Sets de regalo */
+.etq.regalo{background:var(--accent);color:var(--accent-ink)}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.collage img{position:static;width:100%;height:100%;object-fit:cover}
+.collage.c1{grid-template-columns:1fr}
+.ahorro{display:inline-block;margin-top:8px;background:color-mix(in srgb,var(--promo) 10%,#fff);color:var(--promo);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:3px}
+.incluye{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* Opiniones */
+.estrellas{color:#e0a31b;letter-spacing:2px;font-size:1rem;display:block;margin-bottom:4px}
+.prueba{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px auto 0;color:var(--muted);font-size:.86rem;text-decoration:none}
+.prueba .estrellas{display:inline;margin:0}
+/* ===== Ajustes estéticos ===== */
+/* Barra superior con menú desplegable (celular) */
+.topbar{position:relative;z-index:8;background:var(--surface);border-bottom:1px solid var(--line)}
+.tb{display:none}
+.hamb,.arr-link{background:none;border:0;color:var(--ink);font:600 .72rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 4px;width:auto}
+.hamb b{font-size:1.25rem;vertical-align:-2px;margin-right:4px}
+.marca{font:500 1.05rem "Playfair Display",serif;letter-spacing:.32em;color:var(--ink);text-decoration:none;text-align:center}
+.arr-link{font-size:.58rem;line-height:1.25;text-align:right;color:var(--cta);text-decoration:underline;text-underline-offset:3px}
+.menu .arr-m{color:var(--cta)}
+@media (max-width:760px){
+  .topbar{position:sticky;top:0;box-shadow:0 2px 10px rgba(42,17,25,.06)}
+  .tb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 12px}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 0 10px;background:var(--surface);border-bottom:2px solid var(--accent);box-shadow:0 12px 24px rgba(42,17,25,.15);font-size:.8rem}
+  .menu.abierto{display:flex}
+  .menu a{padding:12px 22px;border-bottom:1px solid var(--line)}
+  .menu a:last-child{border-bottom:0}
+}
+/* Portada más compacta: que se vean perfumes en la primera pantalla */
+@media (max-width:760px){
+  header{padding:0 16px 18px}
+  header:after{display:none}
+  .hero{width:78%}
+  header .lema{font-size:2rem;margin-top:-14px}
+  header .sub{display:none}
+  .prueba{margin-top:6px}
+  header .cta{margin:14px 4px 0;padding:12px 18px;font-size:.85rem}
+}
+#destacados .sec{margin-top:8px}
+.rail a{flex-basis:170px}
+.rail .rp{display:block;padding:0 12px 12px;font:800 1rem Montserrat,sans-serif;color:var(--ink)}
+.rail .rp .off{display:inline-block;padding:2px 6px;font-size:.6rem;vertical-align:middle;font-weight:700;letter-spacing:.05em}
+.hero{width:min(560px,100%)}
+@media (max-width:760px){#destacados .sec{font-size:1.4rem}#destacados .sec:before{font-size:1.5rem}}
+@media (max-width:760px){.rail a{flex-basis:150px}.rail span{font-size:.85rem}}
+/* Beneficios en una fila */
+#beneficios{grid-template-columns:repeat(4,1fr);gap:8px}
+#beneficios .b{padding:14px 8px}
+@media (max-width:760px){#beneficios .b{padding:10px 4px;border:0;background:none}#beneficios .b i{width:46px;height:46px;margin-bottom:6px}#beneficios .b svg{width:22px;height:22px}#beneficios .b b{font-size:.68rem;line-height:1.25}#beneficios .b span{display:none}}
+/* Tarjetas: todo alineado a la izquierda, precio simple y aromas */
+.card .info{text-align:left}
+.card .info h3{margin-bottom:0}
+.aromas{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.aromas span{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--bronze);font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:999px}
+.card .ver{text-align:left}
+.pc{display:block}
+.pc .pe .off{display:inline-block;margin:0 0 0 6px}
+.pc small{display:block;color:var(--muted);font-size:.72rem;line-height:1.35;margin-top:3px}
+.pc .ahorro,.pc .cupb{font-size:.68rem;padding:2px 7px;margin-top:5px}
+@media (max-width:640px){.pc .pe .off{display:block;margin:3px 0 0}.pc small{font-size:.64rem}.aromas span{font-size:.58rem;padding:2px 6px}}
+/* Confirmación al agregar */
+.add.ok{background:#1f7a45!important;color:#fff!important}
+@keyframes bump{30%{transform:translateY(-6px)}60%{transform:translateY(0)}}
+.bar.bump button{animation:bump .45s ease}
+/* Botón de WhatsApp más discreto */
+.fab{width:48px;height:48px;right:12px}
+body.con-bar .fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
 <div class="anuncio"><div class="pista"><span>✦ Perfumes 100% originales</span><span>✦ 3 cuotas sin interés</span><span>✦ Descuento por transferencia o efectivo</span><span>✦ Pedí por WhatsApp</span><span>✦ Perfumes 100% originales</span><span>✦ 3 cuotas sin interés</span><span>✦ Descuento por transferencia o efectivo</span><span>✦ Pedí por WhatsApp</span></div></div>
-<nav class="menu" aria-label="Principal">
+<div class="promo" id="promo" hidden role="region" aria-label="Promoción"></div>
+<div class="topbar"><div class="tb"><button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="menu"><b aria-hidden="true">☰</b>Menú</button><a class="marca" href="#">ASTERIA</a><button class="arr-link" type="button" data-arrep>Botón de<br>arrepentimiento</button></div>
+<nav class="menu" id="menu" aria-label="Principal">
   <a href="#catalogo">Fragancias</a>
   <a href="guia.html">Guía</a>
   <a href="#envios">Envíos</a>
   <a href="#faq">Preguntas</a>
   <a href="#contacto">Contacto</a>
   <a href="cambios-y-devoluciones.html">Cambios y devoluciones</a>
-  <a href="arrepentimiento.html">Botón de arrepentimiento</a>
-</nav>
+  <a href="#arrepentimiento" class="arr-m" data-arrep>Botón de arrepentimiento</a>
+</nav></div>
 <header>
   <span class="st s1">✦</span><span class="st s2">✦</span><span class="st s3">✦</span><span class="st s4">✦</span><span class="st s5">✦</span>
   <h1><img class="hero" src="portada.jpg" alt="Asteria Fragancias" width="1400" height="933"></h1>
   <p class="lema">Fragancias para dejar huella.</p>
   <p class="sub">Perfumería árabe seleccionada con cuidado. Armá tu pedido y lo confirmamos por WhatsApp.</p>
+  <a class="prueba" id="prueba" href="#resenas" hidden></a>
   <a class="cta" href="#catalogo">Ver fragancias</a><button class="cta alt" id="quiz-open" type="button">Encontrá tu aroma</button>
 </header>
 <main>
-  <section class="benef"><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>100% originales</b><span>Todas nuestras fragancias son auténticas.</span></div><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></i><b>3 cuotas sin interés</b><span>Pagando con tarjeta.</span></div><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19M7.5 8a1.5 1.5 0 100-.01M16.5 17a1.5 1.5 0 100-.01"/></svg></i><b>Descuento</b><span>Por transferencia o efectivo.</span></div><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></i><b>Pedí por WhatsApp</b><span>Armá tu pedido y lo confirmamos.</span></div></section>
   <section id="destacados" hidden><h2 class="sec" data-k="Nuestros favoritos">Destacados</h2><div class="rail" id="rail"></div></section>
+  <section class="benef" id="beneficios"><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i><b>100% originales</b><span>Todas nuestras fragancias son auténticas.</span></div><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></i><b>3 cuotas sin interés</b><span>Pagando con tarjeta.</span></div><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19M7.5 8a1.5 1.5 0 100-.01M16.5 17a1.5 1.5 0 100-.01"/></svg></i><b>Descuento</b><span>Por transferencia o efectivo.</span></div><div class="b rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></i><b>Pedí por WhatsApp</b><span>Armá tu pedido y lo confirmamos.</span></div></section>
   <h2 class="sec" id="catalogo" data-k="Nuestra colección">Todas las fragancias</h2>
   <p class="aclara">✦ Todos nuestros perfumes son 100% originales ✦</p>
   <div class="filtros"><div class="chips" id="chips"></div><div class="fila"><input id="q" type="search" placeholder="Buscar" aria-label="Buscar"><select id="marca" aria-label="Marca"></select><select id="orden" aria-label="Ordenar"><option value="">Ordenar por</option><option value="fav">Favoritos primero</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="nuevo">Novedades</option></select></div></div>
@@ -346,10 +426,43 @@ function precioHTML(p){
   if(!E||E>=L)return '<span class="pe">'+money(L)+'</span><small class="pl">3 cuotas sin interés de '+money(Math.round(L/3))+'</small>';
   return '<span class="pe">'+money(E)+'<span class="off">'+Math.round((1-E/L)*100)+'% OFF</span></span><small class="pl">por transferencia o efectivo</small><small class="p2">Precio de lista '+money(L)+' · 3 cuotas sin interés de '+money(Math.round(L/3))+'</small>';
 }
+function collage(p){if(!esPack(p))return "";var c=comps(p).slice(0,4);return '<div class="collage'+(c.length===1?' c1':'')+'">'+c.map(function(q){return '<img src="'+(q.foto||("foto-"+q.id+".jpg"))+'" alt="" loading="lazy">'}).join("")+'</div>'}
+function sueltos(p){return comps(p).reduce(function(t,q){return t+(q.precio||q.precioTarjeta||0)},0)}
+function ahorroHTML(p){if(!esPack(p))return "";var a=sueltos(p)-(p.precio||p.precioTarjeta||0);return a>0?'<span class="ahorro">Ahorrás '+money(a)+' vs. comprarlos por separado</span>':""}
+function quedanHTML(p){var k=stockDe(p);return (!agot(p)&&k>0&&k<=3)?'<span class="quedan">'+(k===1?"Queda 1 sola unidad":"Quedan solo "+k+" unidades")+'</span>':""}
 function cupBadge(p){if(!cupActivo()||agot(p))return "";var pc=pctDe(p);return pc?'<span class="cupb">−'+pc+'% extra con '+esc(CUP.code)+'</span>':""}
-function agot(p){return p.agotado||p.stock===0}
-function etqDe(p){return p.etiqueta||((p.stock>0&&p.stock<=3)?"ultimas":"")}
-function agregar(id){var p=find(+id);if(!p||agot(p))return;var q=(cart[id]||0)+1;if(p.stock>0&&q>p.stock){alert("Solo quedan "+p.stock+" unidades de "+p.nombre+".");return}cart[id]=q;update()}
+function esPack(p){return !!(p&&p.incluye&&p.incluye.length)}
+function comps(p){return (p.incluye||[]).map(find).filter(Boolean)}
+function mlTxt(p){return esPack(p)?(p.incluye.length+" perfumes"):(p.ml?p.ml+" ml":"")}
+function stockDe(p){ // unidades que se pueden vender (null = sin control)
+  if(!esPack(p))return (p.stock==null||p.stock==="")?null:+p.stock;
+  var m=p.stock==null?null:+p.stock,cuenta={};p.incluye.forEach(function(i){cuenta[i]=(cuenta[i]||0)+1});
+  for(var i in cuenta){var c=find(+i);if(!c)return 0;if(c.agotado)return 0;if(c.stock!=null){var k=Math.floor(c.stock/cuenta[i]);m=m==null?k:Math.min(m,k)}}
+  return m;
+}
+function demanda(cr){var d={};for(var id in cr){var p=find(+id);if(!p)continue;if(esPack(p))p.incluye.forEach(function(i){d[i]=(d[i]||0)+cr[id]});else d[id]=(d[id]||0)+cr[id];if(esPack(p)&&p.stock!=null)d["pack"+id]=cr[id]}return d}
+function excede(cr){var d=demanda(cr);for(var k in d){if(k.indexOf("pack")===0){var pk=find(+k.slice(4));if(pk.stock!=null&&d[k]>pk.stock)return pk;continue}var p=find(+k);if(p&&p.stock!=null&&d[k]>p.stock)return p}return null}
+function aromas(p){
+  if(esPack(p))return ["Set de regalo"];
+  var no=["con","de","y","del","la","el"];
+  return (p.familia||"").split(/[\s,]+/).filter(function(w){return w.length>2&&no.indexOf(w.toLowerCase())<0}).slice(0,3).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()});
+}
+function precioCard(p){
+  var L=p.precioTarjeta,E=p.precio;
+  if(!L&&!E)return '<span class="pc"><span class="pe">Consultar</span></span>';
+  if(!L)return '<span class="pc"><span class="pe">'+money(E)+'</span><small>Transferencia o efectivo</small></span>';
+  if(!E||E>=L)return '<span class="pc"><span class="pe">'+money(L)+'</span><small>3 cuotas sin interés de '+money(Math.round(L/3))+'</small></span>';
+  return '<span class="pc"><span class="pe">'+money(E)+'<span class="off">'+Math.round((1-E/L)*100)+'% OFF</span></span><small>Transferencia o efectivo · o 3 cuotas de '+money(Math.round(L/3))+'</small></span>';
+}
+function agot(p){return esPack(p)?(!!p.agotado||stockDe(p)===0):(p.agotado||p.stock===0)}
+function etqDe(p){if(p.etiqueta)return p.etiqueta;var k=stockDe(p);if(!agot(p)&&k>0&&k<=3)return "ultimas";return esPack(p)?"regalo":""}
+function etqHTML(p){var e=etqDe(p);if(!e)return "";var k=stockDe(p);
+  if(e==="ultimas"&&k>0&&k<=3)return '<span class="etq poco">'+(k===1?"¡Queda 1!":"¡Quedan "+k+"!")+'</span>';
+  if(e==="regalo")return '<span class="etq regalo">Set de regalo</span>';
+  return ETQ[e]?'<span class="etq">'+ETQ[e]+'</span>':""}
+function agregar(id){var p=find(+id);if(!p||agot(p))return;var sim=Object.assign({},cart);sim[id]=(sim[id]||0)+1;var x=excede(sim);if(x){alert("No hay más stock de "+x.nombre+" para sumar al pedido.");return}cart[id]=sim[id];update();
+  document.querySelectorAll('.add[data-id="'+id+'"]').forEach(function(b){if(b.dataset.t==null)b.dataset.t=b.textContent;b.classList.add("ok");b.textContent="✓ Agregado";clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove("ok");b.textContent=b.dataset.t},1300)});
+  var br=$("bar");br.classList.remove("bump");void br.offsetWidth;br.classList.add("bump")}
 function avisar(id){var p=find(id);if(!p||!WA)return;window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hola! Quiero que me avisen cuando vuelva "+p.nombre+" ("+p.marca+")."),"_blank")}
 function pv(p){return p.precio||p.precioTarjeta||1e12}
 function ordenar(l){l=l.slice();var o=F.o;if(!o)return l;return l.sort(function(a,b){
@@ -359,6 +472,7 @@ function ordenar(l){l=l.slice();var o=F.o;if(!o)return l;return l.sort(function(
   return ((!!b.destacado)-(!!a.destacado))||(a.id-b.id)})}
 function visibles(){return ordenar(visibles0())}
 function visibles0(){return PRODUCTOS.filter(function(p){
+  if(F.g==="pack")return esPack(p)&&(!F.q||norm([p.nombre,p.perfil].join(" ")).indexOf(norm(F.q))>-1);
   if(F.g!=="todos"&&p.genero!==F.g&&p.genero!=="unisex")return false;
   if(F.m&&p.marca!==F.m)return false;
   return !F.q||norm([p.nombre,p.marca,p.tipo,p.familia,p.salida,p.corazon,p.fondo].join(" ")).indexOf(norm(F.q))>-1})}
@@ -368,15 +482,15 @@ function render(){
     var foto = p.foto || ("foto-" + p.id + ".jpg");
     var btn = agot(p) ? (WA ? '<button class="add" type="button" data-avisar="'+p.id+'">Avisame cuando vuelva</button>' : '<button class="add" type="button" disabled>Agotado</button>') : '<button class="add" type="button" data-id="'+p.id+'">Agregar</button>';
     var det = '<button class="ver" type="button">Ver notas y detalles</button>';
-    var etq = ETQ[etqDe(p)] ? '<span class="etq">'+ETQ[etqDe(p)]+'</span>' : "";
-    return '<article class="card rv" id="p'+p.id+'"><div class="stage" style="--c:'+p.color+'">'+etq+'<span class="gen">'+(GEN[p.genero]||"")+'</span>'+'<div class="bottle" style="--c:'+p.color+'"></div><img src="'+foto+'" alt="'+esc(p.nombre)+'" loading="lazy" onerror="this.remove()"></div>'+
-    '<div class="info"><h3>'+esc(p.nombre)+'</h3><p class="notes">'+esc(p.marca)+' · '+esc(p.tipo)+' · '+p.ml+' ml</p>'+det+
-    '<div class="meta"><span class="price">'+precioHTML(p)+cupBadge(p)+'</span>'+btn+'</div></div></article>';
+    var etq = etqHTML(p);
+    return '<article class="card rv" id="p'+p.id+'"><div class="stage" style="--c:'+p.color+'">'+etq+'<span class="gen">'+(GEN[p.genero]||"")+'</span>'+'<div class="bottle" style="--c:'+p.color+'"></div>'+collage(p)+'<img src="'+foto+'" alt="'+esc(p.nombre)+'" loading="lazy" onerror="this.remove()"></div>'+
+    '<div class="info"><h3>'+esc(p.nombre)+'</h3><p class="notes">'+[p.marca,mlTxt(p)].filter(Boolean).map(esc).join(" · ")+'</p>'+(aromas(p).length?'<div class="aromas">'+aromas(p).map(function(a){return '<span>'+esc(a)+'</span>'}).join("")+'</div>':'')+det+
+    '<div class="meta"><span class="price">'+precioCard(p)+ahorroHTML(p).replace(' vs. comprarlos por separado','')+cupBadge(p)+'</span>'+btn+'</div></div></article>';
   }).join("");
 }
 function renderFiltros(){
-  var G=[["todos","Todos"],["ella","Ella"],["el","Él"],["unisex","Unisex"]];
-  $("chips").innerHTML=G.filter(function(g){return g[0]==="todos"||PRODUCTOS.some(function(p){return p.genero===g[0]})}).map(function(g){return '<button type="button" class="chip'+(F.g===g[0]?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>'}).join("");
+  var G=[["todos","Todos"],["ella","Ella"],["el","Él"],["unisex","Unisex"],["pack","🎁 Sets de regalo"]];
+  $("chips").innerHTML=G.filter(function(g){return g[0]==="todos"||PRODUCTOS.some(function(p){return g[0]==="pack"?esPack(p):(!esPack(p)&&p.genero===g[0])})}).map(function(g){return '<button type="button" class="chip'+(F.g===g[0]?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>'}).join("");
   var ms=[]; PRODUCTOS.forEach(function(p){if(p.marca&&ms.indexOf(p.marca)<0)ms.push(p.marca)});
   $("marca").innerHTML='<option value="">Marcas</option>'+ms.map(function(m){return '<option>'+esc(m)+'</option>'}).join("");
   $("marca").value=F.m;
@@ -390,7 +504,7 @@ var QZ=[{k:"genero",t:"¿Para quién es?",o:[["ella","Para ella"],["el","Para é
 function quiz(){
   var q=QZ[qs];
   if(q){$("quiz-body").innerHTML='<p class="qt">'+q.t+'</p>'+q.o.map(function(o){return '<button type="button" class="opt" data-v="'+o[0]+'">'+o[1]+'</button>'}).join("");return}
-  var r=PRODUCTOS.filter(function(p){return !agot(p)&&(qa.genero==="unisex"||p.genero===qa.genero||p.genero==="unisex")}).map(function(p){var s=0;if(p.estilo===qa.estilo)s+=3;if(qa.momento==="ambos"||p.momento==="ambos"||p.momento===qa.momento)s+=2;return {p:p,s:s}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+  var r=PRODUCTOS.filter(function(p){return !esPack(p)&&!agot(p)&&(qa.genero==="unisex"||p.genero===qa.genero||p.genero==="unisex")}).map(function(p){var s=0;if(p.estilo===qa.estilo)s+=3;if(qa.momento==="ambos"||p.momento==="ambos"||p.momento===qa.momento)s+=2;return {p:p,s:s}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
   $("quiz-body").innerHTML='<p class="qt">Tus fragancias ideales</p>'+(r.length?r.map(function(x){return '<a class="res" href="#p'+x.p.id+'" data-go="1" data-id="'+x.p.id+'"><b>'+esc(x.p.nombre)+'</b><small>'+esc(x.p.marca)+'</small></a>'}).join(""):'<p>No encontramos coincidencias. Mirá todo el catálogo.</p>')+'<button type="button" class="close" id="quiz-again">Volver a empezar</button>';
 }
 $("quiz-open").onclick=function(){qs=0;qa={};quiz();$("quiz").classList.add("on")};
@@ -441,8 +555,22 @@ function refrescarCup(){
   if(!CUP)return;
   if(!cupActivo()){var f=finCup(CUP.c);CUP=null;cupMsg("Este código venció"+(f?" el "+fechaCorta(f):"")+".","cup-no");return}
   if(!pagoConDto())cupMsg("Tu código "+CUP.code+" vale pagando por transferencia o efectivo. Cambiá el medio de pago para usarlo.","cup-no");
-  else cupMsg("✓ Código "+CUP.code+" aplicado: "+resumenCup()+".","cup-ok");
+  else{cupMsg("✓ Código "+CUP.code+" aplicado: "+resumenCup()+".","cup-ok");var e=document.createElement("span");e.id="cup-fin";e.className="cup-fin";$("cup-msg").appendChild(e)}
 }
+// Cuenta regresiva: barra arriba para códigos anunciados y aviso en el pedido
+function faltan(f){var ms=f-new Date();if(ms<=0)return null;var s=Math.floor(ms/1e3);return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+function dos(n){return ("0"+n).slice(-2)}
+function relojHTML(t){return '<span class="reloj">'+(t.d?'<span>'+t.d+'<small>DÍAS</small></span>':'')+'<span>'+dos(t.h)+'<small>HS</small></span><span>'+dos(t.m)+'<small>MIN</small></span><span>'+dos(t.s)+'<small>SEG</small></span></span>'}
+function textoFaltan(t){return t.d?(t.d+(t.d===1?" día":" días")+" y "+t.h+" h"):(t.h?t.h+" h "+t.m+" min":t.m+" min")}
+function tic(){
+  var a=(D.cupones||[]).filter(function(c){return c.anuncio&&c.anuncioTxt&&estadoCup(c)==="ok"}).sort(function(x,y){return (finCup(x)||Infinity)-(finCup(y)||Infinity)})[0];
+  var t=a&&finCup(a)?faltan(finCup(a)):null;
+  $("promo").hidden=!a;
+  if(a)$("promo").innerHTML='<b>✦</b> '+esc(a.anuncioTxt)+(t?' · Termina en '+relojHTML(t):'');
+  var cf=$("cup-fin");if(cf){var t2=CUP&&finCup(CUP.c)?faltan(finCup(CUP.c)):null;cf.textContent=t2?"⏳ Termina en "+textoFaltan(t2):""}
+  if(CUP&&!cupActivo())update();
+}
+setInterval(tic,1000);
 $("cup-btn").onclick=function(){aplicarCupon($("cupon").value)};
 $("cupon").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();aplicarCupon(this.value)}});
 function totals(){
@@ -462,7 +590,7 @@ function update(){
   $("items").innerHTML = ids.length ? ids.map(function(id){
     var p=find(+id);
     var pc=(s.d&&pr(p))?pctDe(p):0;
-    return '<div class="row"><div class="n">'+p.nombre+'<small>'+p.ml+' ml · '+(pr(p)?money(pr(p)):'precio a confirmar')+(pc?' <span class="cupr">−'+pc+'% con código</span>':'')+'</small></div>'+
+    return '<div class="row"><div class="n">'+p.nombre+'<small>'+[mlTxt(p),pr(p)?money(pr(p)):'precio a confirmar'].filter(Boolean).join(" · ")+(pc?' <span class="cupr">−'+pc+'% con código</span>':'')+'</small></div>'+
     '<div class="qty"><button type="button" data-d="-1" data-id="'+id+'" aria-label="Quitar uno">−</button><span>'+cart[id]+'</span>'+
     '<button type="button" data-d="1" data-id="'+id+'" aria-label="Agregar uno">+</button></div></div>';
   }).join("") : '<p class="empty">Todavía no agregaste perfumes.</p>';
@@ -489,7 +617,7 @@ $("send").onclick=function(){
   var s=totals(); if(!s.n||!WA) return;
   var ent=$("entrega").value, hayEnt=!$("ent-wrap").hidden, dom=/^Envío a domicilio/.test(ent), dir=$("dir").value.trim();
   if(hayEnt&&dom&&!dir){$("dir").focus();$("ent-info").textContent="Escribí tu dirección y barrio para coordinar el envío.";return}
-  var lines=Object.keys(cart).map(function(id){var p=find(+id);return "• "+cart[id]+" x "+p.nombre+" ("+p.ml+" ml)"+(pr(p)?" - "+money(cart[id]*pr(p)):"")});
+  var lines=Object.keys(cart).map(function(id){var p=find(+id);return "• "+cart[id]+" x "+p.nombre+(esPack(p)?" (incluye: "+comps(p).map(function(q){return q.nombre}).join(" + ")+")":" ("+p.ml+" ml)")+(pr(p)?" - "+money(cart[id]*pr(p)):"")});
   var nombre=$("nombre").value.trim(), nota=$("nota").value.trim(), pago=$("pago").value;
   var nro="A"+Date.now().toString(36).toUpperCase().slice(-6);
   var tot=s.t?money(s.f)+(s.sp?" + a confirmar":""):"A confirmar";
@@ -507,14 +635,7 @@ if(D.pedidosUrl){
         nro:nro,
         nombre:nombre,
         productos:lines.join("; "),
-        items:Object.keys(cart).map(function(id){
-          var p=find(+id);
-          return {
-            id:+id,
-            nombre:p.nombre,
-            cantidad:cart[id]
-          };
-        }),
+        items:(function(){var d=demanda(cart);return Object.keys(d).filter(function(k){return k.indexOf("pack")<0}).map(function(k){var p=find(+k);return {id:+k,nombre:p.nombre,cantidad:d[k]}})})(),
         total:tot,
         cupon:s.d?CUP.code:"",
         descuento:s.d||0,
@@ -534,7 +655,8 @@ function renderDest(){
   var d = PRODUCTOS.filter(function(p){return p.destacado});
   $("destacados").hidden = !d.length;
   $("rail").innerHTML = d.map(function(p){
-    return '<a href="#p'+p.id+'" data-open="'+p.id+'"><img src="foto-'+p.id+'.jpg" alt="'+p.nombre+'" onerror="this.remove()"><span>'+p.nombre+'</span></a>';
+    var L=p.precioTarjeta,E=p.precio||L;
+    return '<a href="#p'+p.id+'" data-open="'+p.id+'"><img src="'+(p.foto||("foto-"+p.id+".jpg"))+'" alt="'+esc(p.nombre)+'" onerror="this.remove()"><span>'+esc(p.nombre)+'</span>'+(E?'<b class="rp">'+money(E)+(L&&E<L?' <span class="off">'+Math.round((1-E/L)*100)+'% OFF</span>':'')+'</b>':'')+'</a>';
   }).join("");
 }
 function renderInfo(){
@@ -566,7 +688,9 @@ function renderInfo(){
   $("t-legal").innerHTML=rows.map(function(r){return '<p><b>'+r[0]+':</b> '+esc(r[1])+'</p>'}).join("")+(lg.politica?'<p style="white-space:pre-line;margin-top:10px">'+esc(lg.politica)+'</p>':"");
   var rv = D.resenas || [];
   $("resenas").hidden = !rv.length;
-  $("t-res").innerHTML = rv.map(function(r){return '<blockquote class="rev" style="margin-left:0"><p>'+esc(r.texto)+'</p><cite>'+esc(r.nombre)+'</cite></blockquote>'}).join("");
+  function est(n){n=Math.max(1,Math.min(5,Math.round(+n||5)));return '<span class="estrellas" aria-label="'+n+' de 5 estrellas">'+"★★★★★".slice(0,n)+'<span style="opacity:.25">'+"★★★★★".slice(n)+'</span></span>'}
+  $("t-res").innerHTML = rv.map(function(r){return '<blockquote class="rev" style="margin-left:0">'+est(r.estrellas)+'<p>'+esc(r.texto)+'</p><cite>'+esc(r.nombre)+'</cite></blockquote>'}).join("");
+  if(rv.length){var prom=rv.reduce(function(t,r){return t+(+r.estrellas||5)},0)/rv.length;$("prueba").hidden=false;$("prueba").innerHTML=est(prom)+'<span>'+prom.toFixed(1).replace(".",",")+' · '+rv.length+(rv.length===1?' opinión':' opiniones')+' de clientas</span>'}
   var pg = D.pagos || [];
   $("pago-wrap").hidden = !pg.length;
   $("pago").innerHTML = pg.map(function(x){return '<option>'+esc(x)+'</option>'}).join("");
@@ -589,11 +713,12 @@ function renderEntrega(){
 $("entrega").addEventListener("change",entInfo);
 $("pago").addEventListener("change",update);
 function detalle(p){
-  var foto=p.foto||("foto-"+p.id+".jpg"), etq=ETQ[etqDe(p)]?'<span class="etq">'+ETQ[etqDe(p)]+'</span>':"";
+  var foto=p.foto||("foto-"+p.id+".jpg"), etq=etqHTML(p);
   var niv=[["Notas de salida",p.salida,"Lo primero que sentís al rociarlo, en los primeros minutos."],["Notas de corazón",p.corazon,"El carácter del perfume: aparece después y dura varias horas."],["Notas de fondo",p.fondo,"La huella final que queda en la piel."]].filter(function(n){return n[1]});
-  return '<div class="dgrid"><div class="dfoto"><button class="dx" id="det-x" type="button" aria-label="Cerrar">×</button>'+etq+'<img src="'+foto+'" alt="'+esc(p.nombre)+'" onerror="this.remove()"><span class="sello">100%<br>ORIGINAL</span></div><div class="dinfo">'+
-  '<div class="dmarca">'+esc(p.marca)+'</div><h2>'+esc(p.nombre)+'</h2><p class="dmeta">'+esc(p.tipo)+' · '+p.ml+' ml · '+(GEN[p.genero]||"")+(p.familia?' · '+esc(p.familia):"")+'</p>'+
-  '<div class="dprecio">'+precioHTML(p)+cupBadge(p)+'</div>'+
+  return '<div class="dgrid"><div class="dfoto"><button class="dx" id="det-x" type="button" aria-label="Cerrar">×</button>'+etq+(esPack(p)?'<div style="position:relative;aspect-ratio:1/1">'+collage(p)+'<img src="'+foto+'" alt="'+esc(p.nombre)+'" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>':'<img src="'+foto+'" alt="'+esc(p.nombre)+'" onerror="this.remove()">')+'<span class="sello">100%<br>ORIGINAL</span></div><div class="dinfo">'+
+  '<div class="dmarca">'+esc(p.marca)+'</div><h2>'+esc(p.nombre)+'</h2><p class="dmeta">'+[esc(p.tipo),mlTxt(p),GEN[p.genero]||"",p.familia?esc(p.familia):""].filter(Boolean).join(" · ")+'</p>'+
+  '<div class="dprecio">'+precioHTML(p)+ahorroHTML(p)+quedanHTML(p)+cupBadge(p)+'</div>'+
+  (esPack(p)?'<div class="dh">Incluye</div><div class="incluye sim">'+comps(p).map(function(q){return '<button type="button" class="simi" data-sim="'+q.id+'"><img src="'+(q.foto||("foto-"+q.id+".jpg"))+'" alt=""><span>'+esc(q.nombre)+'</span></button>'}).join("")+'</div>':"")+
   (p.perfil?'<div class="dh">Cómo es</div><p style="margin:0">'+esc(p.perfil)+'</p>':"")+
   (niv.length?'<div class="dh">Pirámide olfativa</div><div class="piramide">'+niv.map(function(n,i){return '<div class="nivel"><i>'+(i+1)+'</i><div><b>'+n[0]+'</b>'+esc(n[1])+'<small>'+n[2]+'</small></div></div>'}).join("")+'</div>':"")+
   (p.usos&&p.usos.length?'<div class="dh">Ideal para</div><div class="chips2">'+p.usos.map(function(u){return '<span>'+esc(u)+'</span>'}).join("")+'</div>':"")+
@@ -625,12 +750,17 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.que
 var IO="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target)}})},{threshold:.08}):null;
 function reveal(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){IO?IO.observe(el):el.classList.add("in")})}
 var _r=render;render=function(){_r();reveal()};
-renderFiltros(); render(); renderDest(); renderInfo(); renderEntrega(); update(); reveal();
+renderFiltros(); render(); renderDest(); renderInfo(); renderEntrega(); update(); reveal(); tic();
 (function(){var u="";try{u=new URLSearchParams(location.search).get("codigo")||localStorage.getItem("asteria_cupon")||""}catch(e){}
   if(u&&(D.cupones||[]).length){$("cupon").value=normCod(u);aplicarCupon(u,true)}})();
 var ly=0;
-window.addEventListener("scroll",function(){var y=window.scrollY,f=$("fab");f.classList.toggle("show",(y>400&&y<ly)||y+window.innerHeight>document.body.scrollHeight-250);ly=y},{passive:true});
+
 $("arrep").onclick=function(){$("arr").classList.add("on")};
+function menu(abrir){$("menu").classList.toggle("abierto",abrir);$("hamb").setAttribute("aria-expanded",abrir?"true":"false")}
+$("hamb").onclick=function(){menu(!$("menu").classList.contains("abierto"))};
+$("menu").addEventListener("click",function(e){if(e.target.closest("a"))menu(false)});
+document.addEventListener("click",function(e){if(!e.target.closest(".topbar"))menu(false)});
+document.querySelectorAll("[data-arrep]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();menu(false);$("arr").classList.add("on")})});
 $("a-cerrar").onclick=function(){$("arr").classList.remove("on")};
 $("arr").addEventListener("click",function(e){if(e.target===$("arr"))$("arr").classList.remove("on")});
 $("a-enviar").onclick=function(){
@@ -640,7 +770,7 @@ $("a-enviar").onclick=function(){
   else if(em)location.href="mailto:"+em+"?subject="+encodeURIComponent("Solicitud de revocación de compra")+"&body="+encodeURIComponent(m);
   else alert("Pronto vas a poder enviar tu solicitud desde acá.");
 };
-function irHash(){var m=location.hash.match(/^#perfume-(\d+)$/);if(m)abrir(+m[1])}
+function irHash(){if(location.hash==="#arrepentimiento"){$("arr").classList.add("on");return}var m=location.hash.match(/^#perfume-(\d+)$/);if(m)abrir(+m[1])}
 window.addEventListener("hashchange",irHash);irHash();
 </script>
 </body>
