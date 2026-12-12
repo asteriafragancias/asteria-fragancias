@@ -50,7 +50,7 @@ Subí la foto con el número siguiente (`foto-10.jpg`) y copiá un bloque de pro
 El token es como una contraseña: no lo compartas. Marcá "Recordar" solo en tu computadora.
 
 ## Vista previa al compartir
-Los metadatos de `index.html` usan la dirección `https://luceromelina35-sys.github.io/asteria-fragancias/`. Si cambiás a un dominio propio, actualizá esa dirección en las líneas `og:image` y `og:url`.
+Los metadatos de `index.html` usan la dirección `https://asteriafragancias.github.io/asteria-fragancias/`. Si cambiás a un dominio propio, actualizá esa dirección en las líneas `og:image` y `og:url`.
 
 ## Registro de pedidos en una planilla de Google
 1. Creá una planilla nueva en Google Sheets.
