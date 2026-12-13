@@ -936,7 +936,7 @@ $("a-enviar").onclick=function(){
   else if(em)location.href="mailto:"+em+"?subject="+encodeURIComponent("Solicitud de revocación de compra")+"&body="+encodeURIComponent(m);
   else alert("Pronto vas a poder enviar tu solicitud desde acá.");
 };
-function irHash(){if(location.hash==="#arrepentimiento"){$("arr").classList.add("on");return}var m=location.hash.match(/^#perfume-(\d+)$/);if(m)abrir(+m[1])}
+function irHash(){if(location.hash==="#arrepentimiento"){$("arr").classList.add("on");return}if(location.hash==="#test"){abrirQuiz();return}var m=location.hash.match(/^#perfume-(\d+)$/);if(m)abrir(+m[1])}
 window.addEventListener("hashchange",irHash);irHash();
 </script>
 </body>
