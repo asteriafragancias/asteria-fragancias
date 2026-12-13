@@ -21,7 +21,7 @@ window.TIENDA = {
    "corazon": "Manzana, incienso y cedro",
    "fondo": "Pachulí, jazmín, jengibre y sándalo",
    "perfil": "Una fragancia fresca, dinámica y moderna. Combina cítricos y menta con notas frutales y un fondo amaderado. Un aroma versátil, elegante y juvenil.",
-   "color": "#2bb5d6",
+   "color": "#4cc3f0",
    "precioTarjeta": 121200,
    "usos": [
     "Oficina",
@@ -49,7 +49,7 @@ window.TIENDA = {
    "corazon": "",
    "fondo": "",
    "perfil": "Fresco, acuático, cítrico y aromático. Una fragancia de estilo deportivo y moderno, con una sensación limpia y refrescante.",
-   "color": "#2e9e5b",
+   "color": "#46cc84",
    "precioTarjeta": 112000,
    "usos": [
     "Verano",
@@ -76,7 +76,7 @@ window.TIENDA = {
    "corazon": "Flor de azahar, notas marinas, ciruela helada y cardamomo",
    "fondo": "Musgo cristalino, madera flotante, ámbar y almizcle",
    "perfil": "Una fragancia intensa y refrescante que transmite energía y frescura. Combina cítricos, frutas y notas acuáticas con un fondo amaderado y elegante.",
-   "color": "#6f72c8",
+   "color": "#9a88ff",
    "precioTarjeta": 132400,
    "usos": [
     "Verano",
@@ -103,7 +103,7 @@ window.TIENDA = {
    "corazon": "Iris, ámbar y lavanda",
    "fondo": "Haba tonka, almizcle, pachulí y cashmeran",
    "perfil": "Una fragancia moderna, tropical y sofisticada. Combina notas frutales y cítricas con un fondo dulce y amaderado. Un aroma fresco, atractivo y con personalidad.",
-   "color": "#1d8fa0",
+   "color": "#2fc9bb",
    "precioTarjeta": 138800,
    "usos": [
     "Primavera",
@@ -130,7 +130,7 @@ window.TIENDA = {
    "corazon": "Gardenia, jazmín, orquídea y vainilla",
    "fondo": "Ámbar, praliné, sándalo y almizcle",
    "perfil": "Una fragancia chispeante, dulce y sofisticada. Su combinación de frutas jugosas, flores y notas cálidas crea un aroma femenino, envolvente y elegante, con un toque festivo.",
-   "color": "#e8a9b0",
+   "color": "#ff94b4",
    "precioTarjeta": 117800,
    "usos": [
     "Primavera",
@@ -157,7 +157,7 @@ window.TIENDA = {
    "corazon": "Rosa blanca, peonía y jazmín",
    "fondo": "Almizcle y vainilla",
    "perfil": "Una fragancia dulce, fresca y romántica. Sus notas frutales se combinan con flores delicadas y un fondo suave de vainilla y almizcle. Un aroma femenino, juvenil y encantador.",
-   "color": "#d9a0a0",
+   "color": "#f29db2",
    "precioTarjeta": 89500,
    "usos": [
     "Primavera",
@@ -184,7 +184,7 @@ window.TIENDA = {
    "corazon": "Rosa, jazmín, lichi y geranio",
    "fondo": "Pachulí, vainilla, almizcle y vetiver",
    "perfil": "Una fragancia femenina, elegante y sofisticada. Combina cítricos y frutas jugosas con un delicado corazón floral y un fondo cálido y envolvente.",
-   "color": "#e9c9a0",
+   "color": "#ffb86e",
    "precioTarjeta": 128200,
    "usos": [
     "Día",
@@ -212,7 +212,7 @@ window.TIENDA = {
    "corazon": "Pera y vainilla",
    "fondo": "Almizcle y ámbar",
    "perfil": "Una fragancia delicada, limpia y sofisticada. Su combinación de notas frutales, dulces y almizcladas crea un aroma suave y elegante, ideal para quienes prefieren perfumes sutiles y versátiles.",
-   "color": "#e6d3a8",
+   "color": "#bba6ff",
    "precioTarjeta": 67000,
    "usos": [
     "Uso diario",
@@ -238,7 +238,7 @@ window.TIENDA = {
    "corazon": "Jazmín, flor de azahar y heliotropo",
    "fondo": "Vainilla, almizcle y cashmeran",
    "perfil": "Una fragancia tropical, dulce y luminosa. Combina frutas exóticas con la cremosidad del coco y la suavidad de la vainilla.",
-   "color": "#e8a317",
+   "color": "#ffb81f",
    "precioTarjeta": 89500,
    "usos": [
     "Primavera",
