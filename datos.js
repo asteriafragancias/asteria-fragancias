@@ -368,7 +368,9 @@ window.TIENDA = {
     4,
     1
    ],
-   "activo": true
+   "activo": true,
+   "anuncio": true,
+   "anuncioTxt": "🎄 Código NAVIDAD: hasta 10% extra en tu pedido"
   }
  ]
 };

@@ -393,6 +393,26 @@ section.info>.kick,.banda .kick{color:var(--hot);margin:0 0 6px}
  .pyr-g{gap:7px 18px}.tier-i{padding:10px 14px}.tier-i span{font-size:.92rem}
  .ichips span{font-size:.84rem;padding:6px 10px}.ichips{gap:5px}.pyr{width:46px;height:40px}.ing-s figcaption{padding:12px 14px;gap:12px}
 }
+
+.ded{margin-top:8px;padding:12px 14px;border-radius:14px;background:#fff6e0;border:1px dashed #f2c14e}
+.ded label{margin:0;font:700 .85rem var(--disp);color:var(--ink)}
+.ded textarea{width:100%;box-sizing:border-box;font:500 .95rem var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;resize:vertical;min-height:64px}
+.ded .cnt{display:block;text-align:right;font-size:.72rem;color:var(--mut);margin-top:3px}
+.rend{display:grid;gap:12px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.rfila{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center}
+.rfila>b{font:700 .78rem var(--disp);color:var(--ink2)}
+.rbar{display:flex;align-items:center;gap:10px;min-width:0}
+.rseg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;flex:1 1 auto;min-width:70px;max-width:180px}
+.rseg i{height:8px;border-radius:99px;background:#eee8e3}
+.rseg i.on{background:linear-gradient(90deg,var(--c,#ff3d68),var(--hot))}
+.rbar span{font:600 .78rem var(--disp);color:var(--ink);white-space:nowrap}
+.rpills{display:flex;flex-wrap:wrap;gap:5px}
+.rpills span{font:600 .74rem var(--disp);padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.rpills span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rnota{margin:2px 0 0;font-size:.72rem;color:var(--mut)}
+@media(max-width:560px){.rfila.ap{grid-template-columns:1fr;gap:6px}.rpills span{padding:5px 9px}}
+@media(max-width:380px){.rfila{grid-template-columns:66px minmax(0,1fr)}.rbar span{font-size:.72rem}}
+.promo .fin{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -469,6 +489,7 @@ section.info>.kick,.banda .kick{color:var(--hot);margin:0 0 6px}
     <label for="nombre">Tu nombre</label>
     <input id="nombre" autocomplete="name">
     <label class="chk-regalo"><input type="checkbox" id="regalo"> 🎁 Es para regalo</label>
+    <div class="ded" id="ded-wrap" hidden><label for="dedic">💌 Dedicatoria para el regalo (opcional)</label><textarea id="dedic" maxlength="200" rows="2" placeholder="Ej: ¡Feliz Navidad, ma! Te quiero mucho"></textarea><small class="cnt" id="ded-cnt">0/200</small></div>
     <label for="nota">Comentarios (opcional)</label>
     <input id="nota" placeholder="Ej: horario que te viene mejor">
     <div id="ent-wrap" hidden><label for="entrega">Entrega</label><select id="entrega"></select><div id="dom-wrap" hidden><label for="dir">Dirección y barrio</label><input id="dir" autocomplete="street-address"></div><p class="pago-info" id="ent-info" role="status"></p></div>
@@ -480,6 +501,7 @@ section.info>.kick,.banda .kick{color:var(--hot);margin:0 0 6px}
 </div>
 <script src="datos.js"></script>
 <script src="galerias.js"></script>
+<script src="rendimiento.js"></script>
 <script>
 var D = window.TIENDA, TIENDA = D.nombre, WA = D.whatsapp || "";
 var PRODUCTOS = D.productos;
@@ -658,11 +680,12 @@ function tic(){
   var a=(D.cupones||[]).filter(function(c){return c.anuncio&&c.anuncioTxt&&estadoCup(c)==="ok"}).sort(function(x,y){return (finCup(x)||Infinity)-(finCup(y)||Infinity)})[0];
   var t=a&&finCup(a)?faltan(finCup(a)):null;
   $("promo").hidden=!a;
-  if(a)$("promo").innerHTML='<b>✦</b> '+esc(a.anuncioTxt)+(t?' · Termina en '+relojHTML(t):'');
+  if(a)$("promo").innerHTML='<b>✦</b> '+esc(a.anuncioTxt)+(t?' · <span class="fin">Termina en '+relojHTML(t)+'</span>':'');
   var cf=$("cup-fin");if(cf){var t2=CUP&&finCup(CUP.c)?faltan(finCup(CUP.c)):null;cf.textContent=t2?"⏳ Termina en "+textoFaltan(t2):""}
   if(CUP&&!cupActivo())update();
 }
 setInterval(tic,1000);
+(function(){var r=$("regalo"),w=$("ded-wrap"),t=$("dedic"),c=$("ded-cnt");if(!r||!w)return;r.addEventListener("change",function(){w.hidden=!r.checked;if(r.checked)t.focus()});t.addEventListener("input",function(){c.textContent=t.value.length+"/200"})})();
 $("cup-btn").onclick=function(){aplicarCupon($("cupon").value)};
 $("cupon").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();aplicarCupon(this.value)}});
 function totals(){
@@ -713,13 +736,13 @@ $("send").onclick=function(){
   var ent=$("entrega").value, hayEnt=!$("ent-wrap").hidden, dom=/^Envío a domicilio/.test(ent), dir=$("dir").value.trim();
   if(hayEnt&&dom&&!dir){$("dir").focus();$("ent-info").textContent="Escribí tu dirección y barrio para coordinar el envío.";return}
   var lines=Object.keys(cart).map(function(id){var p=find(+id);return "• "+cart[id]+" x "+p.nombre+(esPack(p)?" (incluye: "+comps(p).map(function(q){return q.nombre}).join(" + ")+")":" ("+p.ml+" ml)")+(pr(p)?" - "+money(cart[id]*pr(p)):"")});
-  var nombre=$("nombre").value.trim(), nota=$("nota").value.trim(), pago=$("pago").value, regalo=$("regalo").checked;
+  var nombre=$("nombre").value.trim(), nota=$("nota").value.trim(), pago=$("pago").value, regalo=$("regalo").checked, ded=regalo?$("dedic").value.trim().replace(/\s+/g," "):"";
 
   var nro="A"+Date.now().toString(36).toUpperCase().slice(-6);
   var tot=s.t?money(s.f)+(s.sp?" + a confirmar":""):"A confirmar";
   var cupTxt=s.d?"Subtotal: "+money(s.t)+"\nCódigo de descuento "+CUP.code+": −"+money(s.d)+"\n":"";
   if(s.d) tot+=" (código "+CUP.code+" −"+money(s.d)+")";
-  var msg="Hola! Quiero hacer un pedido en "+TIENDA+" (N° "+nro+"):\n\n"+lines.join("\n")+(regalo?"\n🎁 Es para regalo":"")+(s.t?"\n\n"+cupTxt+"Total: "+money(s.f)+(s.sp?" + a confirmar":""):"")+(pago?"\nMedio de pago: "+pago:"")+(hayEnt?"\nEntrega: "+ent+(dom?"\nDirección: "+dir:""):"")+(nombre?"\nNombre: "+nombre:"")+(nota?"\nComentarios: "+nota:"");
+  var msg="Hola! Quiero hacer un pedido en "+TIENDA+" (N° "+nro+"):\n\n"+lines.join("\n")+(regalo?"\n🎁 Es para regalo"+(ded?"\n💌 Dedicatoria: \""+ded+"\"":""):"")+(s.t?"\n\n"+cupTxt+"Total: "+money(s.f)+(s.sp?" + a confirmar":""):"")+(pago?"\nMedio de pago: "+pago:"")+(hayEnt?"\nEntrega: "+ent+(dom?"\nDirección: "+dir:""):"")+(nombre?"\nNombre: "+nombre:"")+(nota?"\nComentarios: "+nota:"");
   
 if(D.pedidosUrl){
   try {
@@ -738,7 +761,7 @@ if(D.pedidosUrl){
         pago:pago,
         entrega:hayEnt?ent:"",
         direccion:dir,
-        comentarios:(regalo?"Es para regalo. ":"")+nota
+        comentarios:(regalo?"Es para regalo. "+(ded?"Dedicatoria: \""+ded+"\". ":""):"")+nota
       })
     });
   } catch(e) {
@@ -843,11 +866,23 @@ function detalle(p){
   '<div class="dmarca">'+esc(p.marca)+'</div><h2>'+esc(p.nombre)+'</h2><p class="dmeta">'+[esc(p.tipo),mlTxt(p),GEN[p.genero]||"",p.familia?esc(p.familia):""].filter(Boolean).join(" · ")+'</p>'+
   '<div class="dprecio">'+precioHTML(p)+ahorroHTML(p)+quedanHTML(p)+cupBadge(p)+'</div>'+
   (esPack(p)?'<div class="dh">Incluye</div><div class="incluye sim">'+comps(p).map(simiHTML).join("")+'</div>':"")+
-  (p.perfil?'<div class="dh">Cómo es</div><p style="margin:0">'+esc(p.perfil)+'</p>':"")+
+  (p.perfil?'<div class="dh">Cómo es</div><p style="margin:0">'+esc(p.perfil)+'</p>':"")+rendHTML(p)+
   (niv.length?'<div class="dh">Pirámide olfativa</div><div class="piramide">'+niv.map(function(k,j){var x=NIV[k],i=gi[k];return '<div class="nivel">'+(i!=null?'<button type="button" class="nimg" data-go-s="'+(i+off)+'" aria-label="Ver foto de '+x[0].toLowerCase()+'"><img src="'+esc(g[i].src)+'" alt="" loading="lazy"></button>':'<span class="nimg">'+(j+1)+'</span>')+'<div><b>'+x[0]+'</b><span>'+esc(p[k])+'</span><small>'+x[1]+'</small></div></div>'}).join("")+'</div>':"")+
   (p.usos&&p.usos.length?'<div class="dh">Ideal para</div><div class="chips2">'+p.usos.map(function(u){return '<span>'+esc(u)+'</span>'}).join("")+'</div>':"")+
   '<div class="dbtn">'+(agot(p)?(WA?'<button class="add" type="button" data-avisar="'+p.id+'">Avisame cuando vuelva</button>':'<button class="add" type="button" disabled>Agotado</button>'):'<button class="add" type="button" data-id="'+p.id+'">Agregar al pedido</button>')+(WA?'<a class="cta alt" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hola! Quiero consultar por "+p.nombre+" ("+p.marca+").")+'">Consultar por WhatsApp</a>':"")+'<button class="cta alt" type="button" data-share="'+p.id+'">Compartir</button></div>'+
   '<p class="dnota">✦ Original, se entrega sellado de fábrica'+(g.length?' · Las fotos de ingredientes son ilustrativas':'')+'</p>'+parecidosHTML(p)+'</div></div>';
+}
+var EST=[["verano","Verano"],["primavera","Primavera"],["otono","Otoño"],["invierno","Invierno"]];
+var DUR=["","Corta","Moderada","Buena","Larga","Muy larga"],DURH=["","2 a 3 h","4 a 5 h","6 a 7 h","8 a 10 h","más de 10 h"],EST2=["","Íntima","Suave","Moderada","Fuerte","Muy fuerte"];
+function rendHTML(p){var r=(window.RENDIMIENTO||{})[p.id];if(!r||esPack(p))return "";
+  function bar(n,txt){n=Math.max(0,Math.min(5,+n||0));var h='<div class="rseg" role="img" aria-label="'+n+' de 5">';for(var i=1;i<=5;i++)h+='<i'+(i<=n?' class="on"':'')+'></i>';return h+'</div><span>'+txt+'</span>'}
+  var f=[];
+  if(r.duracion)f.push('<div class="rfila"><b>Duración</b><div class="rbar">'+bar(r.duracion,DUR[r.duracion]+' · '+DURH[r.duracion])+'</div></div>');
+  if(r.estela)f.push('<div class="rfila"><b>Estela</b><div class="rbar">'+bar(r.estela,EST2[r.estela])+'</div></div>');
+  if(r.estaciones&&r.estaciones.length)f.push('<div class="rfila ap"><b>Estación</b><div class="rpills">'+EST.map(function(e){return '<span'+(r.estaciones.indexOf(e[0])>-1?' class="on"':'')+'>'+e[1]+'</span>'}).join("")+'</div></div>');
+  if(r.momento&&r.momento.length)f.push('<div class="rfila ap"><b>Momento</b><div class="rpills">'+[["dia","☀ Día"],["noche","☾ Noche"]].map(function(e){return '<span'+(r.momento.indexOf(e[0])>-1?' class="on"':'')+'>'+e[1]+'</span>'}).join("")+'</div></div>');
+  if(!f.length)return "";
+  return '<div class="dh">Rendimiento</div><div class="rend" style="--c:'+esc(p.color||"#ff94b4")+'">'+f.join("")+'<p class="rnota">Orientativo: varía según la piel y el clima.</p></div>';
 }
 function simiHTML(q){return '<button type="button" class="simi" data-sim="'+q.id+'"><div class="tile" style="--c:'+esc(q.color||"#ff94b4")+'">'+tileHTML(q,true)+'</div><span>'+esc(q.nombre)+'</span></button>'}
 function parecidosHTML(p){
