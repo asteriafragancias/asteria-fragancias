@@ -45,7 +45,7 @@ window.TIENDA = {
    "agotado": false,
    "destacado": false,
    "familia": "Aromática acuática",
-   "salida": "Naranja, pomelo y artemisa",
+   "salida": "Naranja, pomelo y abrótano",
    "corazon": "Menta y lavanda",
    "fondo": "Ambroxan, pachulí y ciprés",
    "perfil": "Fresco, acuático, cítrico y aromático. Una fragancia de estilo deportivo y moderno, con una sensación limpia y refrescante.",
