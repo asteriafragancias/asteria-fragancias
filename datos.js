@@ -123,7 +123,7 @@ window.TIENDA = {
    "momento": "noche",
    "etiqueta": "",
    "precio": 94200,
-   "agotado": false,
+   "agotado": true,
    "destacado": false,
    "familia": "Floral frutal gourmand",
    "salida": "Champagne, fresa, mandarina, naranja sanguina y grosella negra",
@@ -137,7 +137,7 @@ window.TIENDA = {
     "Verano",
     "Ocasiones especiales"
    ],
-   "stock": 1
+   "stock": 0
   },
   {
    "id": 6,
@@ -331,7 +331,8 @@ window.TIENDA = {
  "pedidosUrl": "https://script.google.com/macros/s/AKfycbz2ixqJMehW9pv2De88uJSf2dMmbZ4yELTQ7EhlmKCG09hpKXsBS15saHu-qoNnJ2Dr/exec",
  "pedidosProcesados": [
   "cf563d25838ac977976525a278d78e8f4866df7dba95b50cc12c94b284b24caf",
-  "6ed3377818c1d3f3153d73c724cad10c87f6cd9588b27cffc3d36c7a690debf7"
+  "6ed3377818c1d3f3153d73c724cad10c87f6cd9588b27cffc3d36c7a690debf7",
+  "af38268b1650d66b052d4e5916bf568ea9bfa4a4b1b4241ece032c2438b6be8c"
  ],
  "movimientosStock": [
   {
@@ -348,6 +349,15 @@ window.TIENDA = {
    "fecha": "2026-11-27T15:03:51.842Z",
    "productoId": 7,
    "nombre": "Club de Nuit Woman",
+   "cantidad": 1,
+   "stockAnterior": 1,
+   "stockNuevo": 0
+  },
+  {
+   "hash": "af38268b1650d66b052d4e5916bf568ea9bfa4a4b1b4241ece032c2438b6be8c",
+   "fecha": "2026-12-19T05:45:40.946Z",
+   "productoId": 5,
+   "nombre": "Haya",
    "cantidad": 1,
    "stockAnterior": 1,
    "stockNuevo": 0
