@@ -150,7 +150,7 @@ window.TIENDA = {
    "momento": "dia",
    "etiqueta": "",
    "precio": 71600,
-   "agotado": false,
+   "agotado": true,
    "destacado": true,
    "familia": "Floral frutal",
    "salida": "Lichi, frambuesa y hojas de violeta",
@@ -164,7 +164,7 @@ window.TIENDA = {
     "Verano",
     "Uso diario"
    ],
-   "stock": 1
+   "stock": 0
   },
   {
    "id": 7,
@@ -332,7 +332,8 @@ window.TIENDA = {
  "pedidosProcesados": [
   "cf563d25838ac977976525a278d78e8f4866df7dba95b50cc12c94b284b24caf",
   "6ed3377818c1d3f3153d73c724cad10c87f6cd9588b27cffc3d36c7a690debf7",
-  "af38268b1650d66b052d4e5916bf568ea9bfa4a4b1b4241ece032c2438b6be8c"
+  "af38268b1650d66b052d4e5916bf568ea9bfa4a4b1b4241ece032c2438b6be8c",
+  "6ed816472d6ad490a6d6f3332e2eb966cc42c46f79acb1cad80d385c5fccb82f"
  ],
  "movimientosStock": [
   {
@@ -358,6 +359,15 @@ window.TIENDA = {
    "fecha": "2026-12-19T05:45:40.946Z",
    "productoId": 5,
    "nombre": "Haya",
+   "cantidad": 1,
+   "stockAnterior": 1,
+   "stockNuevo": 0
+  },
+  {
+   "hash": "6ed816472d6ad490a6d6f3332e2eb966cc42c46f79acb1cad80d385c5fccb82f",
+   "fecha": "2026-12-22T23:02:47.204Z",
+   "productoId": 6,
+   "nombre": "Mayar",
    "cantidad": 1,
    "stockAnterior": 1,
    "stockNuevo": 0
